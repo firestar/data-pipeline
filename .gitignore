@@ -1,0 +1,44 @@
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+build/
+/fs-agent
+/cmd/fs-agent/fs-agent
+
+# Test artifacts
+*.test
+!Dockerfile.test
+*.out
+coverage.txt
+coverage.html
+
+# Go workspace
+go.work
+go.work.sum
+
+# Local config / secrets
+*.local
+*.env
+.env
+.env.*
+!.env.example
+config.local.*
+secrets/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs / runtime
+*.log
+logs/
+tmp/
+data/

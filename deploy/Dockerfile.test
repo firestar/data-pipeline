@@ -1,0 +1,19 @@
+# Stage that builds + tests. Used by the integration harness; the real
+# runtime image is deploy/Dockerfile.
+FROM golang:1.22-alpine
+
+RUN apk add --no-cache git bash
+
+WORKDIR /src
+
+COPY go.mod go.sum* ./
+
+COPY . .
+
+RUN go mod tidy
+
+# Build to surface compile errors early.
+RUN CGO_ENABLED=0 go build -o /tmp/fs-agent ./cmd/fs-agent
+
+# Default to running unit tests; override CMD for the integration test.
+CMD ["go", "test", "-count=1", "-race", "-timeout=120s", "./..."]
